@@ -19,7 +19,7 @@ load_dotenv()
 # 1. LLM
 # -------------------
 
-llm  = ChatGroq(model="llama-3.3-70b-versatile")
+llm = ChatGroq(model="llama-3.3-70b-versatile")
 
 # -------------------
 # 2. Tools
@@ -60,7 +60,7 @@ def get_stock_price(symbol: str) -> dict:
     Fetch latest stock price for a given symbol (e.g. 'AAPL', 'TSLA') 
     using Alpha Vantage with API key in the URL.
     """
-    url = f"https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol={symbol}&apikey=STOCK_API_KEY"
+    url = f"https://www.alphavantage.co/query?function=GLOBAL_QUOTE&symbol={symbol}&apikey=C9PE94QUEW9VWGFM"
     r = requests.get(url)
     return r.json()
 
@@ -69,8 +69,8 @@ def get_stock_price(symbol: str) -> dict:
 tools = [search_tool, get_stock_price, calculator]
 llm_with_tools = llm.bind_tools(tools)
 
-# -------------------
-# 3. State
+# ------------------
+# 3. State 
 # -------------------
 class ChatState(TypedDict):
     messages: Annotated[list[BaseMessage], add_messages]
