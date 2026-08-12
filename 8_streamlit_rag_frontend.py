@@ -33,7 +33,7 @@ def load_conversation(thread_id):
     return state.values.get("messages", [])
 
 
-# ======================= Session Initialization ===================
+# ======================= Session Initialization ==============
 if "message_history" not in st.session_state:
     st.session_state["message_history"] = []
 
